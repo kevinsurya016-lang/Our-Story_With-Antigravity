@@ -1,0 +1,14 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#F4F7FB"/>
+  <circle cx="170" cy="140" r="130" fill="#EBF2FA"/>
+  <circle cx="640" cy="470" r="150" fill="#E6EEF7"/>
+  <rect x="295" y="95" width="210" height="390" rx="16" fill="#FFFFFF" stroke="#D5E1EF" stroke-width="3"/>
+  <rect x="317" y="118" width="166" height="96" rx="8" fill="#EBF2FA"/>
+  <rect x="317" y="226" width="166" height="96" rx="8" fill="#E6EEF7"/>
+  <rect x="317" y="334" width="166" height="96" rx="8" fill="#EBF2FA"/>
+  <path d="M400 176 C400 176 382 164 382 153 C382 146 388 142 394 142 C397 142 400 144 400 147 C400 144 403 142 406 142 C412 142 418 146 418 153 C418 164 400 176 400 176 Z" fill="#8AB0D8"/>
+  <circle cx="378" cy="274" r="16" fill="#8AB0D8" fill-opacity="0.5"/>
+  <circle cx="422" cy="274" r="16" fill="#4F79A7" fill-opacity="0.45"/>
+  <text x="400" y="462" text-anchor="middle" fill="#617185" font-family="Georgia, serif" font-size="16" font-style="italic">our strip</text>
+  <text x="400" y="535" text-anchor="middle" fill="#617185" font-family="Georgia, serif" font-size="22" font-style="italic">Photobooth</text>
+</svg>

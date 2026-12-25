@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f7fc;
+  --surface: #ffffff;
+  --cream: #eaf1fa;
+  --cream-dark: #dce6f4;
+  --foreground: #1e2d40;
+  --muted: #586c84;
+  --dusty-pink: #7da9df;
+  --dusty-pink-dark: #436fa6;
+  --dusty-pink-light: #e5effa;
+  --border-soft: #d5e2f1;
+}
+
+.dark {
+  --background: #0c1320;
+  --surface: #131e30;
+  --cream: #18253b;
+  --cream-dark: #20314d;
+  --foreground: #edf3fb;
+  --muted: #9eb3cc;
+  --dusty-pink: #7ba9de;
+  --dusty-pink-dark: #94bdf0;
+  --dusty-pink-light: #1c2e4a;
+  --border-soft: #243754;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-dusty-pink: var(--dusty-pink);
+  --color-dusty-pink-dark: var(--dusty-pink-dark);
+  --color-dusty-pink-light: var(--dusty-pink-light);
+  --color-border-soft: var(--border-soft);
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-serif: var(--font-playfair), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Subtle Stitch wallpaper background with adaptive light/dark tint */
+.stitch-wallpaper {
+  background-image: linear-gradient(
+      rgba(243, 247, 252, 0.82),
+      rgba(234, 241, 250, 0.86)
+    ),
+    url("/images/stitch-bg.jpg");
+  background-size: 420px auto;
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+
+.dark .stitch-wallpaper {
+  background-image: linear-gradient(
+      rgba(12, 19, 32, 0.88),
+      rgba(15, 24, 40, 0.91)
+    ),
+    url("/images/stitch-bg.jpg");
+}
+
+/* Smooth hover & press animation for buttons */
+button,
+.btn-animate {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+button:not([data-no-lift]):not(:disabled):hover,
+.btn-animate:hover {
+  transform: translateY(-2px);
+}
+
+button:not(:disabled):active,
+.btn-animate:active {
+  transform: translateY(0) scale(0.97);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes introScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+
+.animate-intro-scale {
+  animation: introScaleIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

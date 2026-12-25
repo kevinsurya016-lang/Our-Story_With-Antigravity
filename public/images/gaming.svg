@@ -1,0 +1,18 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#F4F7FB"/>
+  <circle cx="620" cy="140" r="140" fill="#EBF2FA"/>
+  <circle cx="180" cy="460" r="160" fill="#E6EEF7"/>
+  <!-- Controller body -->
+  <rect x="225" y="195" width="350" height="190" rx="85" fill="#FFFFFF" stroke="#D5E1EF" stroke-width="4"/>
+  <circle cx="295" cy="290" r="46" fill="#EBF2FA"/>
+  <rect x="287" y="264" width="16" height="52" rx="6" fill="#8AB0D8"/>
+  <rect x="269" y="282" width="52" height="16" rx="6" fill="#8AB0D8"/>
+  <!-- Action buttons -->
+  <circle cx="505" cy="264" r="12" fill="#8AB0D8"/>
+  <circle cx="533" cy="290" r="12" fill="#4F79A7"/>
+  <circle cx="505" cy="316" r="12" fill="#B5CEE8"/>
+  <circle cx="477" cy="290" r="12" fill="#8AB0D8"/>
+  <!-- Little heart in center -->
+  <path d="M400 296 C400 296 382 284 382 273 C382 266 388 262 394 262 C397 262 400 264 400 267 C400 264 403 262 406 262 C412 262 418 266 418 273 C418 284 400 296 400 296 Z" fill="#4F79A7"/>
+  <text x="400" y="475" text-anchor="middle" fill="#617185" font-family="Georgia, serif" font-size="22" font-style="italic">Gaming</text>
+</svg>

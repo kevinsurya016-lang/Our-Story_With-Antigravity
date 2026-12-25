@@ -1,0 +1,9 @@
+<svg width="1440" height="800" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="800" fill="#F4F7FB"/>
+  <circle cx="1150" cy="180" r="260" fill="#EBF2FA"/>
+  <circle cx="260" cy="640" r="240" fill="#E6EEF7"/>
+  <rect x="420" y="150" width="600" height="440" rx="28" fill="#FFFFFF" stroke="#D5E1EF" stroke-width="2"/>
+  <rect x="455" y="185" width="530" height="330" rx="18" fill="#EBF2FA"/>
+  <path d="M720 388 C720 388 668 352 668 320 C668 300 684 286 703 286 C713 286 720 292 720 299 C720 292 727 286 737 286 C756 286 772 300 772 320 C772 352 720 388 720 388 Z" fill="#8AB0D8"/>
+  <text x="720" y="560" text-anchor="middle" fill="#617185" font-family="Georgia, serif" font-size="24" font-style="italic">Upload your favorite couple photos to see them here</text>
+</svg>

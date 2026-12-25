@@ -1,0 +1,13 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kcBg" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5687C2"/>
+      <stop offset="100%" stop-color="#366095"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#kcBg)"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="12.5" stroke="#D6E8FC" stroke-opacity="0.34" stroke-width="1.2"/>
+  <text x="32" y="39" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="bold">
+    K<tspan fill="#C6E0FF" font-style="italic" font-size="15" font-weight="normal">&amp;</tspan>C
+  </text>
+</svg>

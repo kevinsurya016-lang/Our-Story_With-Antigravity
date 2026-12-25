@@ -1,0 +1,12 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#F4F7FB"/>
+  <circle cx="620" cy="140" r="140" fill="#EBF2FA"/>
+  <circle cx="180" cy="480" r="160" fill="#E6EEF7"/>
+  <rect x="240" y="160" width="320" height="220" rx="20" fill="#FFFFFF" stroke="#D5E1EF" stroke-width="3"/>
+  <rect x="264" y="184" width="272" height="150" rx="12" fill="#EBF2FA"/>
+  <polygon points="382,234 382,284 426,259" fill="#8AB0D8"/>
+  <rect x="300" y="398" width="200" height="16" rx="8" fill="#D5E1EF"/>
+  <circle cx="290" cy="356" r="6" fill="#8AB0D8"/>
+  <circle cx="312" cy="356" r="6" fill="#D5E1EF"/>
+  <text x="400" y="472" text-anchor="middle" fill="#617185" font-family="Georgia, serif" font-size="22" font-style="italic">Movie Date</text>
+</svg>
