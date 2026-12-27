@@ -51,7 +51,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
-      <div className="liquid-glass-strong mx-auto flex max-w-6xl items-center justify-between rounded-full px-5 py-3 sm:px-6">
+      <div className="liquid-glass-strong mx-auto flex max-w-6xl items-center justify-between rounded-full bg-background/60 px-5 py-3 sm:px-6">
         {/* Logo */}
         <Link
           href="/"
