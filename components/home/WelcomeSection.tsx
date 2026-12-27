@@ -38,7 +38,7 @@ export default function WelcomeSection({
       </div>
 
       <div className="animate-fade-in-up mx-auto max-w-3xl">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface/90 px-4 py-1.5 text-xs font-medium tracking-wide text-dusty-pink-dark uppercase shadow-2xs backdrop-blur-xs">
+        <div className="liquid-glass-pill mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium tracking-wide text-dusty-pink-dark uppercase">
           <Heart className="h-3.5 w-3.5 fill-dusty-pink text-dusty-pink-dark" />
           <span>Digital Memory Album</span>
         </div>
@@ -57,7 +57,7 @@ export default function WelcomeSection({
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="#our-memories"
-            className="btn-animate inline-flex items-center gap-2 rounded-full bg-dusty-pink-dark px-6 py-2.5 text-xs font-medium text-white shadow-sm hover:opacity-95 hover:shadow-md dark:text-[#0c1320] sm:text-sm"
+            className="btn-animate liquid-glass-btn-primary glass-sheen relative inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-medium text-white dark:text-[#0c1320] sm:text-sm"
           >
             <span>Explore Memories</span>
             <ArrowDown className="h-4 w-4" />
@@ -65,7 +65,7 @@ export default function WelcomeSection({
 
           <Link
             href="#love-note"
-            className="btn-animate inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface px-6 py-2.5 text-xs font-medium text-foreground shadow-2xs hover:border-dusty-pink hover:bg-cream hover:shadow-sm sm:text-sm"
+            className="btn-animate liquid-glass-pill glass-sheen relative inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-medium text-foreground sm:text-sm"
           >
             <BookHeart className="h-4 w-4 text-dusty-pink-dark" />
             <span>A Little Note</span>
@@ -73,8 +73,8 @@ export default function WelcomeSection({
         </div>
 
         {/* Mini Stats Strip */}
-        <div className="mx-auto mt-9 grid max-w-xl grid-cols-3 gap-3 rounded-2xl border border-border-soft bg-surface/90 p-3.5 shadow-xs backdrop-blur-xs sm:gap-4 sm:p-4">
-          <div className="flex flex-col items-center justify-center rounded-xl bg-cream/60 px-2 py-2.5">
+        <div className="liquid-glass glass-sheen mx-auto mt-9 grid max-w-xl grid-cols-3 gap-3 rounded-3xl p-3 sm:gap-4 sm:p-4">
+          <div className="liquid-glass-pill flex flex-col items-center justify-center rounded-2xl px-2 py-2.5">
             <div className="flex items-center gap-1.5 text-dusty-pink-dark">
               <Images className="h-4 w-4" />
               <span className="font-serif text-lg font-semibold text-foreground sm:text-xl">
@@ -86,7 +86,7 @@ export default function WelcomeSection({
             </span>
           </div>
 
-          <div className="flex flex-col items-center justify-center rounded-xl bg-cream/60 px-2 py-2.5">
+          <div className="liquid-glass-pill flex flex-col items-center justify-center rounded-2xl px-2 py-2.5">
             <div className="flex items-center gap-1.5 text-dusty-pink-dark">
               <Sparkles className="h-4 w-4" />
               <span className="font-serif text-lg font-semibold text-foreground sm:text-xl">
@@ -98,7 +98,7 @@ export default function WelcomeSection({
             </span>
           </div>
 
-          <div className="flex flex-col items-center justify-center rounded-xl bg-cream/60 px-2 py-2.5">
+          <div className="liquid-glass-pill flex flex-col items-center justify-center rounded-2xl px-2 py-2.5">
             <div className="flex items-center gap-1.5 text-dusty-pink-dark">
               <Heart className="h-4 w-4 fill-dusty-pink" />
               <span className="font-serif text-lg font-semibold text-foreground sm:text-xl">

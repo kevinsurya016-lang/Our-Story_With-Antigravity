@@ -50,12 +50,12 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-soft bg-background/90 backdrop-blur-md transition-colors">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
+      <div className="liquid-glass-strong mx-auto flex max-w-6xl items-center justify-between rounded-full px-5 py-3 sm:px-6">
         {/* Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-1.5 font-serif text-2xl font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80"
+          className="group flex items-center gap-1 font-serif text-xl font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80 sm:text-2xl"
         >
           <span>our story</span>
           <span className="text-dusty-pink-dark transition-transform duration-300 group-hover:scale-125">
@@ -64,13 +64,13 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-1 md:flex">
           <Link
             href="/"
-            className={`text-sm transition-colors duration-200 ${
+            className={`rounded-full px-3 py-1.5 text-sm transition-all duration-200 ${
               pathname === "/"
-                ? "font-medium text-dusty-pink-dark"
-                : "text-muted hover:text-foreground"
+                ? "liquid-glass-pill font-medium text-dusty-pink-dark"
+                : "text-muted hover:bg-dusty-pink-light/40 hover:text-foreground"
             }`}
           >
             Home
@@ -82,10 +82,10 @@ export default function Navbar() {
               <Link
                 key={cat.slug}
                 href={href}
-                className={`text-sm transition-colors duration-200 ${
+                className={`rounded-full px-3 py-1.5 text-sm transition-all duration-200 ${
                   isActive
-                    ? "font-medium text-dusty-pink-dark"
-                    : "text-muted hover:text-foreground"
+                    ? "liquid-glass-pill font-medium text-dusty-pink-dark"
+                    : "text-muted hover:bg-dusty-pink-light/40 hover:text-foreground"
                 }`}
               >
                 {cat.label}
@@ -95,13 +95,13 @@ export default function Navbar() {
         </nav>
 
         {/* Auth Action & Theme Toggle (Desktop) */}
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
           {userEmail ? (
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <span
                 title={userEmail}
-                className="inline-flex items-center gap-1.5 rounded-full bg-dusty-pink-light px-3 py-1 text-xs font-medium text-dusty-pink-dark"
+                className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-dusty-pink-dark"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Admin
@@ -110,7 +110,7 @@ export default function Navbar() {
                 type="button"
                 onClick={handleLogout}
                 disabled={isLoggingOut}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border-soft bg-surface px-3.5 py-1.5 text-xs font-medium text-muted hover:border-dusty-pink hover:text-foreground hover:shadow-sm disabled:opacity-50"
+                className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted hover:text-foreground disabled:opacity-50"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 {isLoggingOut ? "Keluar..." : "Logout"}
@@ -119,7 +119,7 @@ export default function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="btn-animate inline-flex items-center gap-1.5 rounded-full border border-border-soft bg-cream px-4 py-1.5 text-xs font-medium text-foreground hover:border-dusty-pink hover:bg-dusty-pink-light hover:shadow-sm"
+              className="btn-animate liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium text-foreground"
             >
               <LogIn className="h-3.5 w-3.5 text-dusty-pink-dark" />
               Admin Login
@@ -134,7 +134,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
-            className="inline-flex items-center justify-center rounded-full border border-border-soft bg-surface p-2 text-foreground transition-colors hover:bg-cream"
+            className="liquid-glass-pill inline-flex items-center justify-center rounded-full p-2 text-foreground"
           >
             {menuOpen ? (
               <X className="h-5 w-5" />
@@ -145,17 +145,17 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Floating Glass Drawer */}
       {menuOpen && (
-        <div className="animate-fade-in border-t border-border-soft bg-background px-4 py-4 md:hidden">
-          <nav className="flex flex-col gap-3">
+        <div className="liquid-glass-strong animate-liquid-in mx-auto mt-2.5 max-w-6xl rounded-3xl p-4 md:hidden">
+          <nav className="flex flex-col gap-2">
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
-              className={`rounded-xl px-3 py-2 text-sm transition-colors ${
+              className={`rounded-2xl px-3.5 py-2.5 text-sm transition-colors ${
                 pathname === "/"
-                  ? "bg-dusty-pink-light font-medium text-dusty-pink-dark"
-                  : "text-muted hover:bg-cream hover:text-foreground"
+                  ? "liquid-glass-pill font-medium text-dusty-pink-dark"
+                  : "text-muted hover:bg-dusty-pink-light/35 hover:text-foreground"
               }`}
             >
               Home
@@ -168,10 +168,10 @@ export default function Navbar() {
                   key={cat.slug}
                   href={href}
                   onClick={() => setMenuOpen(false)}
-                  className={`rounded-xl px-3 py-2 text-sm transition-colors ${
+                  className={`rounded-2xl px-3.5 py-2.5 text-sm transition-colors ${
                     isActive
-                      ? "bg-dusty-pink-light font-medium text-dusty-pink-dark"
-                      : "text-muted hover:bg-cream hover:text-foreground"
+                      ? "liquid-glass-pill font-medium text-dusty-pink-dark"
+                      : "text-muted hover:bg-dusty-pink-light/35 hover:text-foreground"
                   }`}
                 >
                   {cat.label}
@@ -179,18 +179,18 @@ export default function Navbar() {
               );
             })}
 
-            <div className="mt-2 border-t border-border-soft pt-3">
+            <div className="mt-2 border-t border-border-soft/60 pt-3">
               {userEmail ? (
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-dusty-pink-dark">
-                    <Heart className="h-3.5 w-3.5 fill-dusty-pink text-dusty-pink-dark" />
-                    Admin: {userEmail}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 truncate text-xs font-medium text-dusty-pink-dark">
+                    <Heart className="h-3.5 w-3.5 shrink-0 fill-dusty-pink text-dusty-pink-dark" />
+                    <span className="truncate">{userEmail}</span>
                   </span>
                   <button
                     type="button"
                     onClick={handleLogout}
                     disabled={isLoggingOut}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border-soft px-3 py-1.5 text-xs font-medium text-muted hover:text-foreground"
+                    className="liquid-glass-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted hover:text-foreground"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     Logout
@@ -200,7 +200,7 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="btn-animate flex w-full items-center justify-center gap-2 rounded-full bg-dusty-pink-light px-4 py-2 text-xs font-medium text-dusty-pink-dark hover:shadow-sm"
+                  className="btn-animate liquid-glass-btn-primary flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium text-white dark:text-[#0c1320]"
                 >
                   <LogIn className="h-3.5 w-3.5" />
                   Admin Login

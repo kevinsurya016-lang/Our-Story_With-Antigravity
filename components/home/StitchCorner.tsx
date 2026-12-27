@@ -22,7 +22,7 @@ export default function StitchCorner() {
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-3xl border border-border-soft bg-gradient-to-r from-cream/95 via-surface/95 to-dusty-pink-light/85 p-6 shadow-sm backdrop-blur-xs sm:p-8">
+      <div className="liquid-glass-strong glass-sheen relative rounded-3xl p-6 sm:p-8">
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
           {/* Stitch Sticker */}
           <div
@@ -40,7 +40,7 @@ export default function StitchCorner() {
 
           {/* Quote & Mood */}
           <div className="flex-1 text-center sm:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-dusty-pink-light px-3 py-1 text-[11px] font-medium text-dusty-pink-dark">
+            <span className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-dusty-pink-dark">
               <Sparkles className="h-3 w-3" />
               {current.mood}
             </span>
@@ -58,7 +58,7 @@ export default function StitchCorner() {
           <button
             type="button"
             onClick={handleNextStitch}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border-soft bg-surface px-4 py-2.5 text-xs font-medium text-foreground shadow-2xs hover:border-dusty-pink hover:bg-dusty-pink-light hover:shadow-sm"
+            className="liquid-glass-pill inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium text-foreground"
           >
             <Shuffle className="h-3.5 w-3.5 text-dusty-pink-dark" />
             <span>Random Stitch</span>

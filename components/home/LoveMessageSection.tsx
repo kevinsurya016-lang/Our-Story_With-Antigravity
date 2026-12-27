@@ -4,8 +4,8 @@ import { COUPLE_CONFIG } from "@/lib/constants";
 export default function LoveMessageSection() {
   return (
     <section id="love-note" className="px-4 py-16 sm:px-6 lg:py-20">
-      <div className="mx-auto max-w-3xl rounded-3xl border border-border-soft bg-surface/92 p-8 text-center shadow-sm backdrop-blur-xs sm:p-12">
-        <div className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-dusty-pink-light text-dusty-pink-dark">
+      <div className="liquid-glass-strong glass-sheen mx-auto max-w-3xl rounded-[2rem] p-8 text-center sm:p-12">
+        <div className="liquid-glass-pill mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full text-dusty-pink-dark">
           <Heart className="h-5 w-5 fill-dusty-pink" />
         </div>
 

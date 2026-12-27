@@ -4,8 +4,8 @@ import { COUPLE_CONFIG, MEMORY_CATEGORIES } from "@/lib/constants";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-border-soft bg-cream/70">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-4 py-10 text-center md:flex-row md:text-left sm:px-6 lg:px-8">
+    <footer className="mt-auto px-3 pt-4 pb-6 sm:px-6 lg:px-8">
+      <div className="liquid-glass mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-3xl px-6 py-8 text-center md:flex-row md:text-left sm:px-8">
         <div>
           <Link
             href="/"

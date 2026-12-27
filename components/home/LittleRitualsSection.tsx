@@ -50,11 +50,11 @@ export default function LittleRitualsSection() {
           <Link
             key={item.title}
             href={item.href}
-            className="btn-animate group flex flex-col justify-between rounded-2xl border border-border-soft bg-surface/95 p-5 shadow-2xs backdrop-blur-xs hover:border-dusty-pink hover:bg-cream/80 hover:shadow-md"
+            className="btn-animate liquid-glass glass-sheen group flex flex-col justify-between rounded-3xl p-5 hover:-translate-y-1.5 hover:shadow-xl"
           >
             <div>
               <div className="flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-dusty-pink-light text-dusty-pink-dark transition-colors group-hover:bg-dusty-pink-dark group-hover:text-white dark:group-hover:text-[#0c1320]">
+                <div className="liquid-glass-pill flex h-10 w-10 items-center justify-center rounded-2xl text-dusty-pink-dark transition-colors group-hover:bg-dusty-pink-dark group-hover:text-white dark:group-hover:text-[#0c1320]">
                   <HighlightIcon name={item.icon} />
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-dusty-pink-dark" />

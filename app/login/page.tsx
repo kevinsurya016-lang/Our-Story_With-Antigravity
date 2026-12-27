@@ -56,15 +56,15 @@ export default function LoginPage() {
     <div className="animate-fade-in mx-auto flex min-h-[75vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
       <Link
         href="/"
-        className="mb-6 inline-flex w-fit items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+        className="liquid-glass-pill mb-6 inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Kembali ke Home
       </Link>
 
-      <div className="rounded-3xl border border-border-soft bg-surface/95 p-8 shadow-sm backdrop-blur-xs">
+      <div className="liquid-glass-strong glass-sheen rounded-[2rem] p-8">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-dusty-pink-light text-dusty-pink-dark">
+          <div className="liquid-glass-pill mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full text-dusty-pink-dark">
             <Heart className="h-5 w-5 fill-dusty-pink" />
           </div>
           <h1 className="font-serif text-2xl font-semibold text-foreground">
@@ -78,7 +78,7 @@ export default function LoginPage() {
         {error && (
           <div
             role="alert"
-            className="mb-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
+            className="mb-5 rounded-2xl border border-red-200 bg-red-50/85 px-4 py-3 text-xs leading-relaxed text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
           >
             {error}
           </div>
@@ -101,7 +101,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@ourstory.com"
-                className="w-full rounded-xl border border-border-soft bg-cream/40 py-2.5 pr-4 pl-10 text-sm text-foreground outline-none transition-colors focus:border-dusty-pink-dark focus:bg-surface"
+                className="liquid-glass-input w-full rounded-xl py-2.5 pr-4 pl-10 text-sm text-foreground outline-none transition-colors focus:border-dusty-pink-dark"
               />
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-border-soft bg-cream/40 py-2.5 pr-4 pl-10 text-sm text-foreground outline-none transition-colors focus:border-dusty-pink-dark focus:bg-surface"
+                className="liquid-glass-input w-full rounded-xl py-2.5 pr-4 pl-10 text-sm text-foreground outline-none transition-colors focus:border-dusty-pink-dark"
               />
             </div>
           </div>
@@ -130,7 +130,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="mt-2 w-full rounded-full bg-dusty-pink-dark px-5 py-2.5 text-sm font-medium text-white shadow-xs hover:opacity-95 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60 dark:text-[#0c1320]"
+            className="liquid-glass-btn-primary mt-2 w-full rounded-full px-5 py-2.5 text-sm font-medium text-white hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60 dark:text-[#0c1320]"
           >
             {isLoading ? "Memverifikasi..." : "Masuk"}
           </button>

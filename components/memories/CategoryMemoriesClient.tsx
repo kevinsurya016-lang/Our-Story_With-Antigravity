@@ -6,11 +6,14 @@ import {
   AlertCircle,
   ArrowLeft,
   Heart,
+  Images,
   Plus,
   RefreshCw,
   Search,
+  Sparkles,
 } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { fetchMemoriesWithImages } from "@/lib/supabase/memories";
 import { CategoryMeta, Memory } from "@/types/memory";
 import MemoryCard from "./MemoryCard";
 import MemoryFormModal from "./MemoryFormModal";
@@ -25,11 +28,15 @@ export default function CategoryMemoriesClient({
   categoryMeta,
 }: CategoryMemoriesClientProps) {
   const [memories, setMemories] = useState<Memory[]>([]);
+  const [hasAlbumTable, setHasAlbumTable] = useState(true);
   const [isConfigured] = useState(() => isSupabaseConfigured());
   const [isLoading, setIsLoading] = useState(() => isSupabaseConfigured());
   const [error, setError] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [demoAlbumPreview, setDemoAlbumPreview] = useState(
+    process.env.NODE_ENV === "development"
+  );
 
   // Modal states
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -42,17 +49,14 @@ export default function CategoryMemoriesClient({
 
     try {
       const supabase = createClient();
-      const { data, error: fetchError } = await supabase
-        .from("memories")
-        .select("*")
-        .eq("category", categoryMeta.slug)
-        .order("event_date", { ascending: false });
+      const result = await fetchMemoriesWithImages(supabase, categoryMeta.slug);
 
-      if (fetchError) {
-        throw new Error(fetchError.message);
+      if (result.error) {
+        throw new Error(result.error);
       }
 
-      setMemories((data as Memory[]) ?? []);
+      setMemories(result.memories);
+      setHasAlbumTable(result.hasAlbumTable);
       setError(null);
     } catch (err) {
       setError(
@@ -77,21 +81,17 @@ export default function CategoryMemoriesClient({
     let isCancelled = false;
     const supabase = createClient();
 
-    supabase
-      .from("memories")
-      .select("*")
-      .eq("category", categoryMeta.slug)
-      .order("event_date", { ascending: false })
-      .then(({ data, error: fetchError }) => {
-        if (isCancelled) return;
-        if (fetchError) {
-          setError(fetchError.message);
-        } else {
-          setMemories((data as Memory[]) ?? []);
-          setError(null);
-        }
-        setIsLoading(false);
-      });
+    fetchMemoriesWithImages(supabase, categoryMeta.slug).then((result) => {
+      if (isCancelled) return;
+      if (result.error) {
+        setError(result.error);
+      } else {
+        setMemories(result.memories);
+        setHasAlbumTable(result.hasAlbumTable);
+        setError(null);
+      }
+      setIsLoading(false);
+    });
 
     supabase.auth.getUser().then(({ data }) => {
       if (!isCancelled) {
@@ -111,20 +111,47 @@ export default function CategoryMemoriesClient({
     };
   }, [categoryMeta.slug, isConfigured]);
 
+  // On localhost demo (before Supabase memory_images table is migrated), allow previewing
+  // how a multi-photo album looks using real images from this category — zero DB writes!
+  const displayMemories = useMemo(() => {
+    if (!demoAlbumPreview || hasAlbumTable || memories.length < 2) {
+      return memories;
+    }
+
+    // Prioritize a card with "blitar" in its title, else pick the first card
+    const targetIdx = memories.findIndex((m) =>
+      m.title.toLowerCase().includes("blitar")
+    );
+    const chosenIdx = targetIdx >= 0 ? targetIdx : 0;
+    const chosen = memories[chosenIdx];
+    const otherPhotos = memories
+      .filter((m) => m.id !== chosen.id)
+      .slice(0, 4)
+      .map((m, idx) => ({
+        id: `demo-${chosen.id}-${idx}`,
+        memory_id: chosen.id,
+        image_url: m.image_url,
+        sort_order: idx,
+      }));
+
+    return memories.map((item, idx) =>
+      idx === chosenIdx ? { ...item, memory_images: otherPhotos } : item
+    );
+  }, [demoAlbumPreview, hasAlbumTable, memories]);
+
   const filteredMemories = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return memories;
-    return memories.filter(
+    if (!q) return displayMemories;
+    return displayMemories.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
         (item.location && item.location.toLowerCase().includes(q)) ||
         (item.description && item.description.toLowerCase().includes(q))
     );
-  }, [memories, searchQuery]);
+  }, [displayMemories, searchQuery]);
 
   const handleSaved = (savedMemory: Memory, isEdit: boolean) => {
     if (savedMemory.category !== categoryMeta.slug) {
-      // Jika kategori diubah saat edit, keluarkan dari daftar kategori ini
       setMemories((prev) => prev.filter((item) => item.id !== savedMemory.id));
       return;
     }
@@ -146,6 +173,8 @@ export default function CategoryMemoriesClient({
     setMemories((prev) => prev.filter((item) => item.id !== deletedId));
   };
 
+  const showDemoToggle = !isLoading && !error && !hasAlbumTable && memories.length >= 2;
+
   return (
     <div className="animate-fade-in mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       {/* Breadcrumb & Header */}
@@ -153,7 +182,7 @@ export default function CategoryMemoriesClient({
         <div>
           <Link
             href="/"
-            className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+            className="liquid-glass-pill mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Kembali ke Home
@@ -175,9 +204,24 @@ export default function CategoryMemoriesClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari judul atau lokasi..."
-                className="w-52 rounded-full border border-border-soft bg-surface/90 py-2 pr-4 pl-9 text-xs text-foreground outline-none transition-colors focus:border-dusty-pink-dark focus:bg-surface sm:w-60"
+                className="liquid-glass-input w-52 rounded-full py-2 pr-4 pl-9 text-xs text-foreground outline-none transition-colors focus:border-dusty-pink-dark sm:w-60"
               />
             </div>
+          )}
+
+          {showDemoToggle && (
+            <button
+              type="button"
+              onClick={() => setDemoAlbumPreview((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium ${
+                demoAlbumPreview
+                  ? "liquid-glass-btn-primary text-white dark:text-[#0c1320]"
+                  : "liquid-glass-pill text-foreground"
+              }`}
+            >
+              <Images className="h-3.5 w-3.5" />
+              <span>{demoAlbumPreview ? "Demo Album: ON" : "Demo Album: OFF"}</span>
+            </button>
           )}
 
           {isAdmin && (
@@ -187,7 +231,7 @@ export default function CategoryMemoriesClient({
                 setEditingMemory(null);
                 setIsFormOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-dusty-pink-dark px-5 py-2.5 text-xs font-medium text-white shadow-xs hover:opacity-95 hover:shadow-md dark:text-[#0c1320]"
+              className="liquid-glass-btn-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium text-white dark:text-[#0c1320]"
             >
               <Plus className="h-4 w-4" />
               Tambah Kenangan
@@ -196,24 +240,39 @@ export default function CategoryMemoriesClient({
         </div>
       </div>
 
+      {/* Subtle localhost demo notice when multi-photo preview is active */}
+      {showDemoToggle && demoAlbumPreview && (
+        <div className="liquid-glass mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 text-xs text-foreground">
+          <p className="inline-flex items-center gap-2 leading-relaxed">
+            <Sparkles className="h-4 w-4 shrink-0 text-dusty-pink-dark" />
+            <span>
+              <strong>Preview Demo Multi-Foto:</strong> Salah satu kartu di
+              bawah (misal <em>Photobooth Blitar</em>) sedang memakai contoh
+              beberapa foto agar kamu bisa langsung klik &amp; mencoba tampilan
+              albumnya tanpa mengubah database.
+            </span>
+          </p>
+        </div>
+      )}
+
       {/* Supabase Not Configured State */}
       {!isConfigured && (
-        <div className="rounded-3xl border border-border-soft bg-cream p-8 text-center">
+        <div className="liquid-glass rounded-3xl p-8 text-center">
           <AlertCircle className="mx-auto h-8 w-8 text-dusty-pink-dark" />
           <h2 className="mt-3 font-serif text-xl font-semibold text-foreground">
             Supabase Belum Dikonfigurasi
           </h2>
           <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-muted sm:text-sm">
             Tambahkan{" "}
-            <code className="rounded bg-surface px-1.5 py-0.5 text-foreground">
+            <code className="rounded bg-surface/80 px-1.5 py-0.5 text-foreground">
               NEXT_PUBLIC_SUPABASE_URL
             </code>{" "}
             dan{" "}
-            <code className="rounded bg-surface px-1.5 py-0.5 text-foreground">
+            <code className="rounded bg-surface/80 px-1.5 py-0.5 text-foreground">
               NEXT_PUBLIC_SUPABASE_ANON_KEY
             </code>{" "}
             di file{" "}
-            <code className="rounded bg-surface px-1.5 py-0.5 text-foreground">
+            <code className="rounded bg-surface/80 px-1.5 py-0.5 text-foreground">
               .env.local
             </code>{" "}
             lalu restart server untuk mulai menyimpan kenangan.
@@ -227,13 +286,13 @@ export default function CategoryMemoriesClient({
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="animate-pulse overflow-hidden rounded-2xl border border-border-soft bg-surface"
+              className="liquid-glass animate-pulse overflow-hidden rounded-3xl p-2"
             >
-              <div className="aspect-[4/3] bg-cream" />
-              <div className="space-y-3 p-5">
-                <div className="h-5 w-2/3 rounded bg-cream-dark" />
-                <div className="h-3.5 w-1/2 rounded bg-cream" />
-                <div className="h-3.5 w-full rounded bg-cream" />
+              <div className="aspect-[4/3] rounded-[1.25rem] bg-cream/70" />
+              <div className="space-y-3 p-4">
+                <div className="h-5 w-2/3 rounded bg-cream-dark/70" />
+                <div className="h-3.5 w-1/2 rounded bg-cream/70" />
+                <div className="h-3.5 w-full rounded bg-cream/70" />
               </div>
             </div>
           ))}
@@ -242,7 +301,7 @@ export default function CategoryMemoriesClient({
 
       {/* Error State */}
       {isConfigured && !isLoading && error && (
-        <div className="rounded-3xl border border-red-200 bg-red-50/70 p-8 text-center dark:border-red-900 dark:bg-red-950/40">
+        <div className="liquid-glass rounded-3xl border-red-200/70 p-8 text-center dark:border-red-900/70">
           <AlertCircle className="mx-auto h-8 w-8 text-red-500" />
           <h2 className="mt-3 font-serif text-xl font-semibold text-foreground">
             Gagal Memuat Kenangan
@@ -253,7 +312,7 @@ export default function CategoryMemoriesClient({
           <button
             type="button"
             onClick={handleRetry}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-surface px-4 py-2 text-xs font-medium text-foreground shadow-xs hover:bg-cream"
+            className="liquid-glass-pill mt-4 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-foreground"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Coba Lagi
@@ -263,8 +322,8 @@ export default function CategoryMemoriesClient({
 
       {/* Empty State */}
       {isConfigured && !isLoading && !error && filteredMemories.length === 0 && (
-        <div className="rounded-3xl border border-border-soft bg-cream/85 px-6 py-16 text-center backdrop-blur-xs">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-dusty-pink-light text-dusty-pink-dark">
+        <div className="liquid-glass rounded-3xl px-6 py-16 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-dusty-pink-light/85 text-dusty-pink-dark">
             <Heart className="h-6 w-6 fill-dusty-pink" />
           </div>
           <h2 className="mt-4 font-serif text-xl font-semibold text-foreground">
@@ -284,7 +343,7 @@ export default function CategoryMemoriesClient({
                 setEditingMemory(null);
                 setIsFormOpen(true);
               }}
-              className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-dusty-pink-dark px-5 py-2.5 text-xs font-medium text-white shadow-xs transition-opacity hover:opacity-90 dark:text-[#0c1320]"
+              className="liquid-glass-btn-primary mt-5 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium text-white dark:text-[#0c1320]"
             >
               <Plus className="h-4 w-4" />
               Tambah Kenangan Pertama
@@ -303,10 +362,15 @@ export default function CategoryMemoriesClient({
               isAdmin={isAdmin}
               onSelect={setSelectedMemory}
               onEdit={(item) => {
-                setEditingMemory(item);
+                // Keep real DB extras (exclude demo-generated ids) when opening edit form
+                const realItem = memories.find((m) => m.id === item.id) ?? item;
+                setEditingMemory(realItem);
                 setIsFormOpen(true);
               }}
-              onDelete={setDeletingMemory}
+              onDelete={(item) => {
+                const realItem = memories.find((m) => m.id === item.id) ?? item;
+                setDeletingMemory(realItem);
+              }}
             />
           ))}
         </div>
@@ -319,6 +383,7 @@ export default function CategoryMemoriesClient({
           isOpen={isFormOpen}
           defaultCategory={categoryMeta.slug}
           editingMemory={editingMemory}
+          hasAlbumTable={hasAlbumTable}
           onClose={() => {
             setIsFormOpen(false);
             setEditingMemory(null);

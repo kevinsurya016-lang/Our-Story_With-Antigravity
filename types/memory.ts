@@ -5,6 +5,14 @@ export type MemoryCategorySlug =
   | "little-adventures"
   | "gaming";
 
+export interface MemoryImage {
+  id: string;
+  memory_id: string;
+  image_url: string;
+  sort_order: number;
+  created_at?: string;
+}
+
 export interface Memory {
   id: string;
   title: string;
@@ -15,6 +23,8 @@ export interface Memory {
   image_url: string;
   created_at: string;
   updated_at: string;
+  /** Foto tambahan di dalam album kenangan ini (opsional, dari tabel memory_images) */
+  memory_images?: MemoryImage[];
 }
 
 export interface MemoryFormInput {

@@ -20,7 +20,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label="Toggle dark mode"
       title="Ganti Mode Terang / Gelap"
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-soft bg-surface text-foreground shadow-2xs hover:border-dusty-pink hover:bg-dusty-pink-light hover:shadow-sm"
+      className="liquid-glass-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground"
     >
       <Moon className="h-4 w-4 text-dusty-pink-dark dark:hidden" />
       <Sun className="hidden h-4 w-4 text-dusty-pink-dark dark:block" />

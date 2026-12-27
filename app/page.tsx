@@ -7,6 +7,10 @@ import LittleRitualsSection from "@/components/home/LittleRitualsSection";
 import StitchCorner from "@/components/home/StitchCorner";
 import LoveMessageSection from "@/components/home/LoveMessageSection";
 import { createClient } from "@/lib/supabase/server";
+import {
+  fetchMemoriesWithImages,
+  getMemoryPhotos,
+} from "@/lib/supabase/memories";
 import { DEFAULT_SLIDESHOW_ITEMS, getCategoryMeta } from "@/lib/constants";
 import { Memory, MemoryCategorySlug } from "@/types/memory";
 
@@ -20,18 +24,14 @@ async function HomeDynamicSections() {
   try {
     const supabase = await createClient();
     if (supabase) {
-      const { data, error } = await supabase
-        .from("memories")
-        .select("*")
-        .order("event_date", { ascending: false });
+      const { memories, error } = await fetchMemoriesWithImages(supabase);
 
-      if (!error && data && data.length > 0) {
-        const memories = data as Memory[];
+      if (!error && memories.length > 0) {
         totalMemories = memories.length;
         recentMemories = memories.slice(0, 3);
 
-        // Ambil maksimal 6 kenangan terbaru untuk Hero Slideshow
-        slides = memories.slice(0, 6).map((item) => {
+        // Ambil maksimal 8 kenangan terbaru untuk 3D Hero Coverflow
+        slides = memories.slice(0, 8).map((item) => {
           const catMeta = getCategoryMeta(item.category);
           return {
             id: item.id,
@@ -44,6 +44,7 @@ async function HomeDynamicSections() {
               year: "numeric",
             })}`,
             imageUrl: item.image_url,
+            photoCount: getMemoryPhotos(item).length,
           };
         });
 

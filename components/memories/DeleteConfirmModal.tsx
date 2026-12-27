@@ -5,6 +5,7 @@ import { AlertTriangle, X } from "lucide-react";
 import { Memory } from "@/types/memory";
 import { createClient } from "@/lib/supabase/client";
 import { deleteMemoryImage } from "@/lib/supabase/storage";
+import { getMemoryPhotos } from "@/lib/supabase/memories";
 
 interface DeleteConfirmModalProps {
   memory: Memory | null;
@@ -22,11 +23,14 @@ export default function DeleteConfirmModal({
 
   if (!memory) return null;
 
+  const totalPhotos = getMemoryPhotos(memory).length;
+
   const handleConfirmDelete = async () => {
     setError(null);
     setIsDeleting(true);
 
     try {
+      const photosToRemove = getMemoryPhotos(memory);
       const supabase = createClient();
       const { error: deleteError } = await supabase
         .from("memories")
@@ -37,8 +41,8 @@ export default function DeleteConfirmModal({
         throw new Error(deleteError.message);
       }
 
-      // Hapus file foto dari Supabase Storage
-      await deleteMemoryImage(memory.image_url);
+      // Hapus seluruh foto (cover + album tambahan) dari Supabase Storage
+      await Promise.all(photosToRemove.map((url) => deleteMemoryImage(url)));
 
       onDeleted(memory.id);
       onClose();
@@ -55,22 +59,22 @@ export default function DeleteConfirmModal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-3xl border border-border-soft bg-surface p-6 shadow-xl sm:p-7"
+        className="liquid-glass-strong animate-liquid-in w-full max-w-md rounded-3xl p-6 shadow-2xl sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-950/60 dark:text-red-300">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50/90 text-red-600 dark:bg-red-950/60 dark:text-red-300">
             <AlertTriangle className="h-5 w-5" />
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup konfirmasi"
-            className="rounded-full p-1.5 text-muted hover:bg-cream hover:text-foreground"
+            className="liquid-glass-pill rounded-full p-1.5 text-muted hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
@@ -84,11 +88,14 @@ export default function DeleteConfirmModal({
           <span className="font-medium text-foreground">
             &ldquo;{memory.title}&rdquo;
           </span>
-          ? Foto dan data kenangan ini akan dihapus permanen.
+          ?{" "}
+          {totalPhotos > 1
+            ? `Seluruh ${totalPhotos} foto di album ini dan data kenangannya akan dihapus permanen.`
+            : "Foto dan data kenangan ini akan dihapus permanen."}
         </p>
 
         {error && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300">
+          <div className="mt-4 rounded-xl border border-red-200 bg-red-50/85 px-3 py-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300">
             {error}
           </div>
         )}
@@ -98,7 +105,7 @@ export default function DeleteConfirmModal({
             type="button"
             onClick={onClose}
             disabled={isDeleting}
-            className="rounded-full border border-border-soft px-4 py-2 text-xs font-medium text-muted transition-colors hover:bg-cream hover:text-foreground"
+            className="liquid-glass-pill rounded-full px-4 py-2 text-xs font-medium text-muted hover:text-foreground"
           >
             Batal
           </button>
@@ -106,7 +113,7 @@ export default function DeleteConfirmModal({
             type="button"
             onClick={handleConfirmDelete}
             disabled={isDeleting}
-            className="rounded-full bg-red-600 px-5 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="rounded-full bg-red-600 px-5 py-2 text-xs font-medium text-white shadow-sm hover:opacity-90 disabled:opacity-60"
           >
             {isDeleting ? "Menghapus..." : "Ya, Hapus"}
           </button>

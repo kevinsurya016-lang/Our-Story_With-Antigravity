@@ -15,7 +15,7 @@ export default function CategoryGrid({
   return (
     <section
       id="our-memories"
-      className="border-y border-border-soft/70 bg-cream/75 py-14 backdrop-blur-[2px] sm:py-16"
+      className="border-y border-border-soft/50 bg-cream/35 py-14 backdrop-blur-[4px] sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
@@ -43,9 +43,9 @@ export default function CategoryGrid({
               <Link
                 key={category.slug}
                 href={`/memories/${category.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border-soft bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-dusty-pink hover:shadow-md"
+                className="liquid-glass glass-sheen group flex flex-col overflow-hidden rounded-3xl p-2 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-cream">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-cream/60">
                   {categoryCovers[category.slug] && (
                     <img
                       src={coverSrc}
@@ -57,20 +57,20 @@ export default function CategoryGrid({
                   <img
                     src={coverSrc}
                     alt={category.label}
-                    className={`relative z-10 h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                    className={`relative z-10 h-full w-full transition-transform duration-700 group-hover:scale-105 ${
                       categoryCovers[category.slug]
                         ? "object-contain p-1.5"
                         : "object-cover"
                     }`}
                   />
                   {typeof count === "number" && (
-                    <span className="absolute top-3 right-3 z-20 rounded-full bg-surface/90 px-2.5 py-0.5 text-xs font-medium text-foreground shadow-xs backdrop-blur-xs">
+                    <span className="liquid-glass-pill absolute top-2.5 right-2.5 z-20 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-foreground">
                       {count} {count === 1 ? "memory" : "memories"}
                     </span>
                   )}
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between px-3 pt-4 pb-3">
                   <div>
                     <h3 className="font-serif text-xl font-semibold text-foreground transition-colors group-hover:text-dusty-pink-dark">
                       {category.label}
